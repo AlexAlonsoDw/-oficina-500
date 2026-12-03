@@ -1,9 +1,20 @@
 import Avatar from '../components/Avatar.jsx';
 import ClassifyGame from '../components/ClassifyGame.jsx';
 import OrderGame from '../components/OrderGame.jsx';
+import ExploreGame from '../components/ExploreGame.jsx';
+import FillGame from '../components/FillGame.jsx';
+import MatchGame from '../components/MatchGame.jsx';
+
+const GAMES = {
+  classify: ClassifyGame,
+  order: OrderGame,
+  explore: ExploreGame,
+  fill: FillGame,
+  match: MatchGame,
+};
 
 export default function MinigameScreen({ mission, soundOn, onComplete, onExit }) {
-  const Game = mission.minigame.type === 'order' ? OrderGame : ClassifyGame;
+  const Game = GAMES[mission.minigame.type] || ClassifyGame;
   const accent = mission.accent;
 
   return (

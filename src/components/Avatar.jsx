@@ -31,6 +31,14 @@ const VARIANTS = {
     glasses: false,
     mustache: false,
   },
+  vos: {
+    skin: '#f0c39c',
+    hair: '#2b2b2b',
+    shirt: '#f59e0b',
+    style: 'short',
+    glasses: false,
+    mustache: false,
+  },
 };
 
 export default function Avatar({ variant = 'elena', size = 120, className = '' }) {

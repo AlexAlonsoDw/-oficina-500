@@ -12,8 +12,14 @@ Juego narrativo 2D, mobile-first, para memorizar el **Decreto N.º 500/991**
 3. **Ficha didáctica + recompensa**: se consolida el concepto, se gana XP y una
    insignia. Si fallás, el juego te marca el error y podés reintentar.
 
-Cinco misiones: principios (art. 2), plazos, estructura del acto (art. 124),
-notificaciones (arts. 91-94) y tipos de acto (art. 120).
+Diez misiones con cinco mecánicas distintas:
+
+- **Clasificar**: principios (art. 2), plazos, notificaciones y tipos de acto.
+- **Ordenar**: estructura del acto (art. 124) y ruta del procedimiento.
+- **Explorar caminando por la oficina** (de día y de noche): encontrá objetos y
+  descubrí el artículo que enseña cada uno.
+- **Completar frases** arrastrando la palabra correcta a cada espacio.
+- **Unir parejas** de término y definición.
 
 ## Archivo del decreto (arts. 1 a 135)
 
