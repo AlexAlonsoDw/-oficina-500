@@ -15,6 +15,7 @@ export function makeInitialState() {
     lastReward: null, // { id, xp, badge, firstTime }
     readArticles: {}, // { [numeroArticulo]: true }
     archiveReturn: 'map', // 'home' | 'map'
+    comodines: 3, // consultas limitadas dentro de los desafíos
     soundOn: true,
   };
 }
@@ -40,6 +41,9 @@ export function loadState() {
     }
     if (!Array.isArray(state.badges)) state.badges = [];
     if (typeof state.xp !== 'number' || state.xp < 0) state.xp = 0;
+    if (typeof state.comodines !== 'number' || state.comodines < 0) {
+      state.comodines = 3;
+    }
     if (typeof state.dialogueIndex !== 'number' || state.dialogueIndex < 0) {
       state.dialogueIndex = 0;
     }
@@ -105,6 +109,7 @@ export function reducer(state, action) {
         ...state,
         screen: 'reward',
         xp: state.xp + (firstTime ? xp : 0),
+        comodines: firstTime ? state.comodines + 1 : state.comodines,
         completed: firstTime
           ? { ...state.completed, [id]: true }
           : state.completed,
@@ -141,6 +146,10 @@ export function reducer(state, action) {
       }
       return { ...state, readArticles };
     }
+
+    case 'USE_COMODIN':
+      if (state.comodines <= 0) return state;
+      return { ...state, comodines: state.comodines - 1 };
 
     case 'TOGGLE_SOUND':
       return { ...state, soundOn: !state.soundOn };

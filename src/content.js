@@ -623,6 +623,24 @@ export const MISSIONS = [
   },
 ];
 
+// Artículos de consulta que muestra el comodín en cada misión.
+export const MISSION_RESOURCES = {
+  m1: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  m2: [58, 59, 75, 76, 92, 106, 107, 115],
+  m3: [123, 124],
+  m4: [91, 92, 93, 94, 95, 96, 97],
+  m5: [120, 121, 122],
+  m6: [34, 49, 58, 91],
+  m7: [123, 94, 120, 52],
+  m8: [120],
+  m9: [37, 23, 114, 125],
+  m10: [58, 106, 92],
+};
+
 export function getMission(id) {
   return MISSIONS.find((mission) => mission.id === id) || null;
+}
+
+export function getMissionResources(id) {
+  return MISSION_RESOURCES[id] || [];
 }

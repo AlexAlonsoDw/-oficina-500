@@ -21,6 +21,13 @@ Diez misiones con cinco mecánicas distintas:
 - **Completar frases** arrastrando la palabra correcta a cada espacio.
 - **Unir parejas** de término y definición.
 
+## Comodines
+
+El jugador arranca con **3 comodines**. Durante un desafío, el botón `🃏` abre
+una **consulta** con los artículos de esa misión (los resúmenes del archivo) y
+consume un comodín. Cada misión completada por primera vez otorga **+1 comodín**.
+Los comodines se guardan en `localStorage` junto con el resto de la sesión.
+
 ## Archivo del decreto (arts. 1 a 135)
 
 Además de las misiones, el juego incluye un **Archivo** con los **135 artículos

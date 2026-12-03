@@ -14,6 +14,7 @@ export default function Home({
   total,
   completedCount,
   readCount,
+  comodines,
   onEnter,
   onArchive,
   onToggleSound,
@@ -81,6 +82,10 @@ export default function Home({
             </span>
             <span className="stat-label">Archivo</span>
           </div>
+          <div className="stat">
+            <span className="stat-value">🃏 {comodines}</span>
+            <span className="stat-label">Comodines</span>
+          </div>
         </div>
 
         <div className="home-actions">
@@ -99,7 +104,7 @@ export default function Home({
         </div>
 
         <p className="home-hint">
-          Hablá con los NPCs, resolvé minijuegos de arrastrar y ganá XP.
+          Hablá con los NPCs, resolvé desafíos y usá comodines para consultar los artículos.
         </p>
 
         <div className="home-footer">

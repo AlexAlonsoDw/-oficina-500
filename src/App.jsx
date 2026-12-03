@@ -93,6 +93,11 @@ export default function App() {
     dispatch({ type: 'REPLAY_MISSION' });
   }
 
+  function useComodin() {
+    playTap(state.soundOn);
+    dispatch({ type: 'USE_COMODIN' });
+  }
+
   function toggleSound() {
     dispatch({ type: 'TOGGLE_SOUND' });
   }
@@ -112,6 +117,7 @@ export default function App() {
         total={MISSIONS.length}
         completedCount={completedCount}
         readCount={readCount}
+        comodines={state.comodines}
         onEnter={enterOffice}
         onArchive={() => goArchive('home')}
         onToggleSound={toggleSound}
@@ -137,6 +143,7 @@ export default function App() {
         state={state}
         missions={MISSIONS}
         readCount={readCount}
+        comodines={state.comodines}
         onStartMission={startMission}
         onArchive={() => goArchive('map')}
         onHome={goHome}
@@ -159,6 +166,8 @@ export default function App() {
       <MinigameScreen
         mission={currentMission}
         soundOn={state.soundOn}
+        comodines={state.comodines}
+        onUseComodin={useComodin}
         onComplete={completeMinigame}
         onExit={goMap}
       />
@@ -179,6 +188,7 @@ export default function App() {
         state={state}
         missions={MISSIONS}
         readCount={readCount}
+        comodines={state.comodines}
         onStartMission={startMission}
         onArchive={() => goArchive('map')}
         onHome={goHome}

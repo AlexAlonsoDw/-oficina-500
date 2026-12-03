@@ -18,6 +18,7 @@ export default function MapScreen({
   state,
   missions,
   readCount,
+  comodines,
   onStartMission,
   onArchive,
   onHome,
@@ -43,7 +44,10 @@ export default function MapScreen({
         </div>
       </header>
 
-      <p className="map-sub">Elegí una misión. Completalas en orden para desbloquear la siguiente.</p>
+      <p className="map-sub">
+        Elegí una misión. Completalas en orden para desbloquear la siguiente. · 🃏{' '}
+        {comodines} comodines
+      </p>
 
       <div className="mission-path">
         {missions.map((mission, index) => {
