@@ -30,17 +30,17 @@ const SIGNATURE_MISSIONS = [
       {
         speaker: 'Cra. Varela',
         avatar: 'sofia',
-        text: 'Bienvenido a Hacienda. Acá se maneja la Contabilidad y Administración Financiera del Estado.',
+        text: 'Bienvenido a Hacienda. Antes de tocar un solo papel, te voy a enseñar las reglas con las que arranca el TOCAF.',
       },
       {
         speaker: 'Cra. Varela',
         avatar: 'sofia',
-        text: 'Todo lo que entra y sale tiene registro. Pero antes hay que saber quiénes son organismos y qué son recursos.',
+        text: 'En la lección te explico el artículo 1 (de qué trata) y el artículo 2 (a quiénes alcanza). Prestá atención.',
       },
       {
         speaker: 'Cra. Varela',
         avatar: 'sofia',
-        text: 'Separá los organismos del TOCAF de los que no lo son. Arrastrá o tocá cada tarjeta.',
+        text: 'Después lo vas a demostrar en el desafío.',
       },
     ],
     minigame: {
@@ -62,12 +62,14 @@ const SIGNATURE_MISSIONS = [
       ],
     },
     teach: {
-      title: 'Ámbito del TOCAF',
+      title: 'El TOCAF: de qué trata y a quién alcanza',
       points: [
-        'Regula la Contabilidad y Administración Financiera del Estado (art. 1).',
-        'Comprende Poderes, Tribunal de Cuentas, Corte Electoral, TCA, Gobiernos Departamentales, Entes Autónomos y Servicios Descentralizados (art. 2).',
-        'El ejercicio financiero va del 1 de enero al 31 de diciembre (art. 13).',
-        'Los recursos incluyen impuestos, tasas, rentas, empréstitos y otras entradas (art. 3).',
+        'Art. 1: el TOCAF regula la Contabilidad y Administración Financiera del Estado, según el art. 213 de la Constitución.',
+        'Art. 1: se aplica con transparencia, celeridad y eficiencia.',
+        'Art. 1: Administración Pública Estatal es toda persona jurídica pública estatal que ejerce función administrativa.',
+        'Art. 2: alcanza a los Poderes del Estado, el Tribunal de Cuentas, la Corte Electoral y el Tribunal de lo Contencioso Administrativo.',
+        'Art. 2: también a los Gobiernos Departamentales, los Entes Autónomos y los Servicios Descentralizados.',
+        'Art. 13: el ejercicio financiero va del 1 de enero al 31 de diciembre.',
       ],
     },
     articles: [1, 2, 3, 4, 8, 13],

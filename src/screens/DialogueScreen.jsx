@@ -108,7 +108,7 @@ export default function DialogueScreen({ mission, index, soundOn, onAdvance, onS
               advance();
             }}
           >
-            {isLast ? 'Ir al minijuego' : 'Continuar'}
+            {isLast ? 'Ir a la lección' : 'Continuar'}
           </button>
         </div>
       </motion.div>

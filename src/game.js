@@ -4,7 +4,7 @@
 export const STORAGE_KEY = 'oficina500.game.v2';
 const OLD_KEY = 'oficina500.game.v1';
 const CHAPTER_IDS = ['decreto500', 'tocaf'];
-const SCREENS = new Set(['home', 'map', 'dialogue', 'minigame', 'reward', 'archive']);
+const SCREENS = new Set(['home', 'map', 'dialogue', 'lesson', 'minigame', 'reward', 'archive']);
 
 export function makeChapterProgress() {
   return {
@@ -189,6 +189,9 @@ export function reducer(state, action) {
 
     case 'ADVANCE_DIALOGUE':
       return { ...state, dialogueIndex: state.dialogueIndex + 1 };
+
+    case 'START_LESSON':
+      return { ...state, screen: 'lesson' };
 
     case 'START_MINIGAME':
       return { ...state, screen: 'minigame' };

@@ -2166,6 +2166,157 @@ svg {
   color: var(--green-dark, #15803d);
 }
 
+/* ---------------- Lección ---------------- */
+.lesson-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+.lesson-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+}
+
+.lesson-title {
+  flex: 1;
+  min-width: 0;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.lesson-count {
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+.lesson-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 16px 4px;
+}
+
+.lesson-npc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lesson-npc-avatar {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: #fff;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.lesson-npc-avatar svg {
+  height: 70px;
+  width: auto;
+}
+
+.lesson-npc-id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lesson-npc-name {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.lesson-npc-role {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.lesson-progress {
+  height: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.lesson-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent, var(--blue)), #22d3ee);
+  transition: width 0.2s ease;
+}
+
+.lesson-card {
+  flex: 1;
+  min-height: 0;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.lesson-card-title {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--accent, var(--blue));
+}
+
+.lesson-card-text {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lesson-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.lesson-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+
+.lesson-dot.active {
+  background: var(--accent, var(--blue));
+}
+
+.lesson-dot.done {
+  background: var(--green);
+}
+
+.lesson-footer {
+  flex: 0 0 auto;
+  padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
+}
+
 /* ---------------- Responsive ---------------- */
 @media (min-width: 640px) {
   .map-screen,

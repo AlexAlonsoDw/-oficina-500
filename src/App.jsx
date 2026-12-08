@@ -8,6 +8,7 @@ import Home from './screens/Home.jsx';
 import MapScreen from './screens/MapScreen.jsx';
 import ArchiveScreen from './screens/ArchiveScreen.jsx';
 import DialogueScreen from './screens/DialogueScreen.jsx';
+import LessonScreen from './screens/LessonScreen.jsx';
 import MinigameScreen from './screens/MinigameScreen.jsx';
 import RewardScreen from './screens/RewardScreen.jsx';
 
@@ -56,13 +57,17 @@ export default function App() {
   function advanceDialogue() {
     if (!currentMission) return;
     if (state.dialogueIndex >= currentMission.dialogue.length - 1) {
-      dispatch({ type: 'START_MINIGAME' });
+      dispatch({ type: 'START_LESSON' });
     } else {
       dispatch({ type: 'ADVANCE_DIALOGUE' });
     }
   }
 
   function skipDialogue() {
+    dispatch({ type: 'START_LESSON' });
+  }
+
+  function finishLesson() {
     dispatch({ type: 'START_MINIGAME' });
   }
 
@@ -184,6 +189,15 @@ export default function App() {
         soundOn={state.soundOn}
         onAdvance={advanceDialogue}
         onSkip={skipDialogue}
+        onExit={goMap}
+      />
+    );
+  } else if (state.screen === 'lesson') {
+    content = (
+      <LessonScreen
+        mission={currentMission}
+        soundOn={state.soundOn}
+        onFinish={finishLesson}
         onExit={goMap}
       />
     );

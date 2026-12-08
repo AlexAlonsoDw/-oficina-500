@@ -17,10 +17,12 @@ propio XP, misiones completadas, artículos leídos y comodines.
 
 ## Loop de juego
 
-1. **Diálogo**: un NPC plantea una situación y explica el concepto.
-2. **Minijuego**: clasificar, ordenar, explorar caminando por la oficina,
+1. **Diálogo**: un NPC plantea una situación de la oficina.
+2. **Lección**: tarjetas interactivas que explican el artículo, punto por punto
+   (se aprende antes de jugar).
+3. **Minijuego**: clasificar, ordenar, explorar caminando por la oficina,
    completar frases o unir parejas. Se puede arrastrar o tocar.
-3. **Ficha didáctica + recompensa**: se consolida el concepto, se gana XP y una
+4. **Ficha didáctica + recompensa**: se consolida el concepto, se gana XP y una
    insignia.
 
 **Se aprende jugando**: cada misión enseña el punto en el diálogo del NPC y el
