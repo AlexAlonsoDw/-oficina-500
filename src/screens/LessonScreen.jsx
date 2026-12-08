@@ -1,26 +1,60 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import confetti from 'canvas-confetti';
 import Avatar from '../components/Avatar.jsx';
-import { playTap } from '../audio.js';
+import { playCorrect, playTap } from '../audio.js';
+
+const PARTICLE_COLORS = ['#2563eb', '#fde047', '#22c55e', '#f97316', '#ec4899'];
+
+function articleNumber(point) {
+  const match = point.match(/art\.?\s*(\d+)/i);
+  return match ? match[1] : null;
+}
 
 export default function LessonScreen({ mission, soundOn, onFinish, onExit }) {
   const points = mission.teach && mission.teach.points ? mission.teach.points : [];
   const title = mission.teach && mission.teach.title ? mission.teach.title : mission.title;
   const [index, setIndex] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+
   const total = points.length;
+  const point = points[index];
+  const art = articleNumber(point);
   const isLast = index >= total - 1;
 
-  function next() {
+  function reveal() {
+    setRevealed(true);
+    playCorrect(soundOn);
+    confetti({
+      particleCount: 30,
+      spread: 65,
+      origin: { y: 0.7 },
+      disableForReducedMotion: true,
+      colors: PARTICLE_COLORS,
+    });
+  }
+
+  function handleTap() {
+    if (!revealed) {
+      reveal();
+      return;
+    }
     playTap(soundOn);
     if (isLast) {
       onFinish();
     } else {
       setIndex((current) => current + 1);
+      setRevealed(false);
     }
   }
 
   return (
     <section className={`screen lesson-screen accent-${mission.accent}`}>
+      <div className="lesson-deco" aria-hidden="true">
+        <span className="deco-blob deco-1" />
+        <span className="deco-blob deco-2" />
+      </div>
+
       <header className="lesson-header">
         <button type="button" className="round-btn" onClick={onExit} aria-label="Volver al mapa">
           ‹
@@ -34,7 +68,7 @@ export default function LessonScreen({ mission, soundOn, onFinish, onExit }) {
       <div className="lesson-body">
         <div className="lesson-npc">
           <span className="lesson-npc-avatar">
-            <Avatar variant={mission.npc.avatar} size={60} />
+            <Avatar variant={mission.npc.avatar} size={54} />
           </span>
           <div className="lesson-npc-id">
             <span className="lesson-npc-name">{mission.npc.name}</span>
@@ -43,25 +77,48 @@ export default function LessonScreen({ mission, soundOn, onFinish, onExit }) {
         </div>
 
         <div className="lesson-progress" aria-hidden="true">
-          <div
+          <motion.div
             className="lesson-progress-fill"
-            style={{ width: `${((index + 1) / total) * 100}%` }}
+            animate={{ width: `${((index + 1) / total) * 100}%` }}
+            transition={{ type: 'spring', stiffness: 220, damping: 26 }}
           />
         </div>
 
-        <AnimatePresence mode="wait">
+        <div className="lesson-card-area" onClick={handleTap}>
           <motion.div
-            key={index}
-            className="lesson-card"
-            initial={{ opacity: 0, x: 48, rotate: 1.2 }}
-            animate={{ opacity: 1, x: 0, rotate: 0 }}
-            exit={{ opacity: 0, x: -48, rotate: -1.2 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+            className="flip"
+            animate={{ rotateY: revealed ? 180 : 0 }}
+            transition={{ type: 'spring', stiffness: 200, damping: 20 }}
           >
-            <span className="lesson-card-title">{title}</span>
-            <p className="lesson-card-text">{points[index]}</p>
+            <div className="flip-face flip-front">
+              <span className="flip-badge">{art ? `Art. ${art}` : '📌'}</span>
+              <span className="flip-front-title">{title}</span>
+              <span className="flip-hint">
+                <motion.span
+                  className="flip-tap"
+                  animate={{ y: [0, -6, 0] }}
+                  transition={{ duration: 1.1, repeat: Infinity }}
+                >
+                  👆
+                </motion.span>
+                Tocá para revelar
+              </span>
+            </div>
+
+            <div className="flip-face flip-back">
+              <span className="flip-back-title">{title}</span>
+              <p className="flip-back-text">{point}</p>
+              <motion.span
+                className="stamp"
+                initial={{ scale: 2.4, rotate: -18, opacity: 0 }}
+                animate={{ scale: 1, rotate: -8, opacity: 1 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 14 }}
+              >
+                ✔
+              </motion.span>
+            </div>
           </motion.div>
-        </AnimatePresence>
+        </div>
 
         <div className="lesson-dots" aria-hidden="true">
           {points.map((_, dotIndex) => (
@@ -77,10 +134,10 @@ export default function LessonScreen({ mission, soundOn, onFinish, onExit }) {
         <motion.button
           type="button"
           className="btn btn-primary btn-xl btn-wide"
-          onClick={next}
+          onClick={handleTap}
           whileTap={{ scale: 0.96 }}
         >
-          {isLast ? '¡A practicar!' : 'Siguiente'}
+          {!revealed ? 'Revelar' : isLast ? '¡A practicar!' : 'Siguiente'}
         </motion.button>
       </div>
     </section>
