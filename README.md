@@ -11,9 +11,9 @@ propio XP, misiones completadas, artículos leídos y comodines.
 - **Decreto 500/991** — Procedimiento administrativo. 10 misiones y archivo de
   los artículos 1 a 135.
 - **TOCAF (Decreto 150/012)** — Contabilidad y Administración Financiera.
-  6 misiones y archivo de los artículos 1 a 79 y 93 a 148 (Título Preliminar y
-  Títulos I, III, IV, V y VI). Quedan afuera el Título II (Patrimonio) y el
-  Título VII (Disposiciones complementarias).
+  50 misiones en modo historia y archivo de los artículos 1 a 79 y 93 a 148
+  (Título Preliminar y Títulos I, III, IV, V y VI). Quedan afuera el Título II
+  (Patrimonio) y el Título VII (Disposiciones complementarias).
 
 ## Loop de juego
 
@@ -22,6 +22,10 @@ propio XP, misiones completadas, artículos leídos y comodines.
    completar frases o unir parejas. Se puede arrastrar o tocar.
 3. **Ficha didáctica + recompensa**: se consolida el concepto, se gana XP y una
    insignia.
+
+**Se aprende jugando**: cada misión enseña el punto en el diálogo del NPC y el
+minijuego lo pone a prueba al instante. No hace falta leer el archivo antes de
+jugar.
 
 ## Comodines
 

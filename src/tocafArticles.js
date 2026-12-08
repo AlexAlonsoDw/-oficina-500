@@ -162,17 +162,17 @@ export const TOCAF_ARTICLES = [
   {
     "n": 33,
     "title": "Las contrataciones se realizarán mediante licitación pública u otro…",
-    "summary": "- Las contrataciones se realizarán mediante licitación pública u otro procedimiento competitivo expresamente previsto 4 , de acuerdo a lo que mejor se adecúe a su objeto, a los principios generales de la contratación administrativa y a lo previsto en la normativa vigente 5 . De conformidad con lo anterior, previamente a la elaboración de un procedimiento competitivo de adquisición, las administraciones públicas…"
+    "summary": "Las contrataciones se realizarán mediante licitación pública u otro procedimiento competitivo expresamente previsto 4 , de acuerdo a lo que mejor se adecúe a su objeto, a los principios generales de la contratación administrativa y a lo previsto en la normativa vigente 5 . De conformidad con lo anterior, previamente a la elaboración de un procedimiento competitivo de adquisición, las administraciones públicas…"
   },
   {
     "n": 34,
     "title": "Se podrá aplicar el procedimiento de pregón o puja a la baja cuando…",
-    "summary": "- Se podrá aplicar el procedimiento de pregón o puja a la baja cuando de la contratación a realizar se deriven gastos de funcionamiento o de inversión para la Administración y la misma tenga un objeto preciso, el cual posea una norma de diseño o especificación técnica detallada, que permita establecer con certeza que se ofrecen elementos idénticos y de precio comparable, así como los extremos que deberán acreditar y…"
+    "summary": "Se podrá aplicar el procedimiento de pregón o puja a la baja cuando de la contratación a realizar se deriven gastos de funcionamiento o de inversión para la Administración y la misma tenga un objeto preciso, el cual posea una norma de diseño o especificación técnica detallada, que permita establecer con certeza que se ofrecen elementos idénticos y de precio comparable, así como los extremos que deberán acreditar y…"
   },
   {
     "n": 35,
     "title": "Se podrá aplicar el procedimiento de subasta o remate cuando de la…",
-    "summary": "- Se podrá aplicar el procedimiento de subasta o remate cuando de la contratación a realizar se deriven entradas o recursos para la Administración y la misma tenga un objeto preciso, concreto y fácilmente determinable. La adjudicación se realizará al mejor postor."
+    "summary": "Se podrá aplicar el procedimiento de subasta o remate cuando de la contratación a realizar se deriven entradas o recursos para la Administración y la misma tenga un objeto preciso, concreto y fácilmente determinable. La adjudicación se realizará al mejor postor."
   },
   {
     "n": 36,
@@ -187,7 +187,7 @@ export const TOCAF_ARTICLES = [
   {
     "n": 38,
     "title": "Arrendamiento de obra es el contrato que celebran las…",
-    "summary": "- Arrendamiento de obra es el contrato que celebran las administraciones públicas estatales incluidas en el artículo 451 la Ley N° 15.903, de 10 de noviembre de 1987, de conformidad con lo dispuesto en la presente ley, con una persona física o jurídica por el cual esta asume una obligación de resultado a cumplirse en un plazo determinado y recibiendo como contraprestación el pago de un precio en dinero. Sólo podrán…"
+    "summary": "Arrendamiento de obra es el contrato que celebran las administraciones públicas estatales incluidas en el artículo 451 la Ley N° 15.903, de 10 de noviembre de 1987, de conformidad con lo dispuesto en la presente ley, con una persona física o jurídica por el cual esta asume una obligación de resultado a cumplirse en un plazo determinado y recibiendo como contraprestación el pago de un precio en dinero. Sólo podrán…"
   },
   {
     "n": 39,
@@ -247,7 +247,7 @@ export const TOCAF_ARTICLES = [
   {
     "n": 50,
     "title": "Es obligatoria la publicación en el sitio web de compras y…",
-    "summary": "- Es obligatoria la publicación en el sitio web de compras y contrataciones estatales, por parte de las administraciones públicas estatales, la convocatoria a todos los procedimientos competitivos correspondientes a contrataciones de obras, bienes y servicios, incluyendo la publicación del pliego de condiciones particulares, así como sus posteriores modificaciones o aclaraciones; esta obligación tendrá el alcance…"
+    "summary": "Es obligatoria la publicación en el sitio web de compras y contrataciones estatales, por parte de las administraciones públicas estatales, la convocatoria a todos los procedimientos competitivos correspondientes a contrataciones de obras, bienes y servicios, incluyendo la publicación del pliego de condiciones particulares, así como sus posteriores modificaciones o aclaraciones; esta obligación tendrá el alcance…"
   },
   {
     "n": 51,
@@ -262,17 +262,17 @@ export const TOCAF_ARTICLES = [
   {
     "n": 53,
     "title": "Cuando se utilice el procedimiento de subasta o remate, deberá…",
-    "summary": "- Cuando se utilice el procedimiento de subasta o remate, deberá conferirse amplia publicidad al mismo y se efectuarán publicaciones en el sitio web de Compras y Contrataciones Estatales y en un diario de circulación nacional con una antelación no menor a quince días de la fecha fijada para la subasta. Cuando la subasta se realice en un departamento del interior del país, se efectuará dicha publicación en un diario…"
+    "summary": "Cuando se utilice el procedimiento de subasta o remate, deberá conferirse amplia publicidad al mismo y se efectuarán publicaciones en el sitio web de Compras y Contrataciones Estatales y en un diario de circulación nacional con una antelación no menor a quince días de la fecha fijada para la subasta. Cuando la subasta se realice en un departamento del interior del país, se efectuará dicha publicación en un diario de…"
   },
   {
     "n": 54,
     "title": "Cuando se utilice el procedimiento de pregón o puja a la baja, deberá…",
-    "summary": "- Cuando se utilice el procedimiento de pregón o puja a la baja, deberá conferirse amplia publicidad al mismo a través de la publicación en el sitio web de Compras y Contrataciones Estatales y otros medios idóneos de publicidad, con una antelación no menor a diez días de la fecha fijada para la puja. También podrá invitarse a firmas del ramo a que corresponda el contrato, asegurándose que la recepción de la…"
+    "summary": "Cuando se utilice el procedimiento de pregón o puja a la baja, deberá conferirse amplia publicidad al mismo a través de la publicación en el sitio web de Compras y Contrataciones Estatales y otros medios idóneos de publicidad, con una antelación no menor a diez días de la fecha fijada para la puja. También podrá invitarse a firmas del ramo a que corresponda el contrato, asegurándose que la recepción de la invitación…"
   },
   {
     "n": 55,
     "title": "Las publicaciones, cualquiera sea el medio a través del cual se…",
-    "summary": "- Las publicaciones, cualquiera sea el medio a través del cual se realicen, deberán contener: 1) Administración pública estatal que formula el llamado. 2) Objeto del llamado y especificación sintética que permita su fácil interpretación por los posibles oferentes. 3) Lugar, fecha y hora de apertura."
+    "summary": "Las publicaciones, cualquiera sea el medio a través del cual se realicen, deberán contener: 1) Administración pública estatal que formula el llamado. 2) Objeto del llamado y especificación sintética que permita su fácil interpretación por los posibles oferentes. 3) Lugar, fecha y hora de apertura."
   },
   {
     "n": 56,
@@ -287,22 +287,22 @@ export const TOCAF_ARTICLES = [
   {
     "n": 58,
     "title": "En las contrataciones y adquisiciones realizadas por los organismos…",
-    "summary": "- En las contrataciones y adquisiciones realizadas por los organismos mencionados en el artículo 2º del presente y por los organismos paraestatales, se otorgará un margen de preferencia en el precio de los bienes, servicios y obras públicas que califiquen como nacionales 20 . El margen de preferencia será aplicable siempre que exista paridad de calidad o de aptitud con los bienes, servicios y obras públicas que no…"
+    "summary": "En las contrataciones y adquisiciones realizadas por los organismos mencionados en el artículo 2º del presente y por los organismos paraestatales, se otorgará un margen de preferencia en el precio de los bienes, servicios y obras públicas que califiquen como nacionales 20 . El margen de preferencia será aplicable siempre que exista paridad de calidad o de aptitud con los bienes, servicios y obras públicas que no…"
   },
   {
     "n": 59,
     "title": "Créase el Programa de Contratación Pública para el Desarrollo, en…",
-    "summary": "- Créase el Programa de Contratación Pública para el Desarrollo, en cuyo marco podrán emplearse regímenes y procedimientos de contratación especiales, adecuados a los objetivos de desarrollar proveedores nacionales, en particular micro, pequeñas y medianas empresas y pequeños productores agropecuarios y de estimular el desarrollo científico-tecnológico y la innovación. En cada ejercicio, hasta un 10% (diez por…"
+    "summary": "Créase el Programa de Contratación Pública para el Desarrollo, en cuyo marco podrán emplearse regímenes y procedimientos de contratación especiales, adecuados a los objetivos de desarrollar proveedores nacionales, en particular micro, pequeñas y medianas empresas y pequeños productores agropecuarios y de estimular el desarrollo científico-tecnológico y la innovación. En cada ejercicio, hasta un 10% (diez por ciento)…"
   },
   {
     "n": 60,
     "title": "El Programa de Contratación Pública para el Desarrollo 23 a que…",
-    "summary": "- El Programa de Contratación Pública para el Desarrollo 23 a que refiere el artículo anterior, incluirá, entre otros: A. Subprograma de Contratación Pública para el Desarrollo de las Micro, Pequeñas y Medianas Empresas, que estará bajo la coordinación del Ministerio de Industria, Energía y Minería, a través de la Dirección Nacional de Artesanías, Pequeñas y Medianas Empresas. 24 B. Subprograma de Contratación…"
+    "summary": "El Programa de Contratación Pública para el Desarrollo 23 a que refiere el artículo anterior, incluirá, entre otros: A. Subprograma de Contratación Pública para el Desarrollo de las Micro, Pequeñas y Medianas Empresas, que estará bajo la coordinación del Ministerio de Industria, Energía y Minería, a través de la Dirección Nacional de Artesanías, Pequeñas y Medianas Empresas. 24 B. Subprograma de Contratación Pública…"
   },
   {
     "n": 61,
     "title": "El Poder Ejecutivo reglamentará el otorgamiento, en las…",
-    "summary": "- El Poder Ejecutivo reglamentará el otorgamiento, en las contrataciones y adquisiciones realizadas por los organismos mencionados en el artículo 2º del presente , y los organismos paraestatales, de márgenes de preferencia en el precio de los bienes, servicios y obras públicas, fabricados o brindados por productores o proveedores de cualquier nacionalidad, siempre que cumplan con normas o certificaciones de calidad,…"
+    "summary": "El Poder Ejecutivo reglamentará el otorgamiento, en las contrataciones y adquisiciones realizadas por los organismos mencionados en el artículo 2º del presente , y los organismos paraestatales, de márgenes de preferencia en el precio de los bienes, servicios y obras públicas, fabricados o brindados por productores o proveedores de cualquier nacionalidad, siempre que cumplan con normas o certificaciones de calidad,…"
   },
   {
     "n": 62,
@@ -342,12 +342,12 @@ export const TOCAF_ARTICLES = [
   {
     "n": 69,
     "title": "El contrato se perfeccionará con la notificación 29 al oferente del…",
-    "summary": "- El contrato se perfeccionará con la notificación 29 al oferente del acto de adjudicación dictado por el ordenador competente, previo cumplimiento de lo dispuesto en el artículo 211, literal B) de la Constitución de la República, sin perjuicio de que en los pliegos de bases y condiciones generales y particulares o en la resolución de adjudicación, se establezca la forma escrita o requisitos de solemnidad a cumplir…"
+    "summary": "El contrato se perfeccionará con la notificación 29 al oferente del acto de adjudicación dictado por el ordenador competente, previo cumplimiento de lo dispuesto en el artículo 211, literal B) de la Constitución de la República, sin perjuicio de que en los pliegos de bases y condiciones generales y particulares o en la resolución de adjudicación, se establezca la forma escrita o requisitos de solemnidad a cumplir…"
   },
   {
     "n": 70,
     "title": "La Administración podrá rescindir unilateralmente el contrato por…",
-    "summary": "- La Administración podrá rescindir unilateralmente el contrato por incumplimiento grave del adjudicatario, debiendo notificarlo de ello. No obstante, la misma se producirá de pleno derecho por la inhabilitación superviniente por cualquiera de las causales previstas en la ley. La rescisión por incumplimiento del contratista, aparejará su responsabilidad por los daños y perjuicios ocasionados a la Administración y la…"
+    "summary": "La Administración podrá rescindir unilateralmente el contrato por incumplimiento grave del adjudicatario, debiendo notificarlo de ello. No obstante, la misma se producirá de pleno derecho por la inhabilitación superviniente por cualquiera de las causales previstas en la ley. La rescisión por incumplimiento del contratista, aparejará su responsabilidad por los daños y perjuicios ocasionados a la Administración y la…"
   },
   {
     "n": 71,
@@ -557,12 +557,12 @@ export const TOCAF_ARTICLES = [
   {
     "n": 125,
     "title": "El Tribunal de Cuentas podrá disponer que se caratulen como de…",
-    "summary": "- El Tribunal de Cuentas podrá disponer que se caratulen como de urgente consideración al comunicarse a la Asamblea General o, en su caso, a las Juntas Departamentales, aquellas resoluciones, con observaciones del Tribunal, reiteradas las primeras por el ordenador y mantenidas las segundas por el organismo de control, y en especial en aquellos casos que refieran alguna de las siguientes situaciones: A)…"
+    "summary": "El Tribunal de Cuentas podrá disponer que se caratulen como de urgente consideración al comunicarse a la Asamblea General o, en su caso, a las Juntas Departamentales, aquellas resoluciones, con observaciones del Tribunal, reiteradas las primeras por el ordenador y mantenidas las segundas por el organismo de control, y en especial en aquellos casos que refieran alguna de las siguientes situaciones: A) Contrataciones…"
   },
   {
     "n": 126,
     "title": "La Presidencia de la Asamblea General o de la Junta Departamental, en…",
-    "summary": "- La Presidencia de la Asamblea General o de la Junta Departamental, en su caso, al recibir estas observaciones caratuladas de urgente consideración, referidas en el artículo anterior, podrá solicitar a la Junta de Transparencia y Ética Pública asesoramiento especializado sobre las mismas, actuando para ello con las más amplias facultades de auditoría e investigación, como auxiliar pericial del órgano legislativo,…"
+    "summary": "La Presidencia de la Asamblea General o de la Junta Departamental, en su caso, al recibir estas observaciones caratuladas de urgente consideración, referidas en el artículo anterior, podrá solicitar a la Junta de Transparencia y Ética Pública asesoramiento especializado sobre las mismas, actuando para ello con las más amplias facultades de auditoría e investigación, como auxiliar pericial del órgano legislativo, con…"
   },
   {
     "n": 127,

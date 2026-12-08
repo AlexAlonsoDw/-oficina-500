@@ -2,6 +2,8 @@
 // Incluye Título Preliminar y Títulos I, III, IV, V y VI.
 // Quedan afuera el Título II (Patrimonio) y el Título VII (Disposiciones complementarias).
 
+import { STORY_MISSIONS } from './tocafMissions.js';
+
 export const TOCAF_SECTIONS = [
   { id: 'preliminar', title: 'Título Preliminar — Organismos', from: 1, to: 2, accent: 'teal' },
   { id: 'recursos', title: 'Título I — Recursos y fuentes', from: 3, to: 12, accent: 'blue' },
@@ -15,7 +17,7 @@ export const TOCAF_SECTIONS = [
   { id: 'responsabilidades', title: 'Título VI — Responsabilidades', from: 137, to: 148, accent: 'rose' },
 ];
 
-export const TOCAF_MISSIONS = [
+const SIGNATURE_MISSIONS = [
   {
     id: 't1',
     order: 1,
@@ -68,6 +70,7 @@ export const TOCAF_MISSIONS = [
         'Los recursos incluyen impuestos, tasas, rentas, empréstitos y otras entradas (art. 3).',
       ],
     },
+    articles: [1, 2, 3, 4, 8, 13],
     reward: { xp: 80, badge: '🏛️' },
   },
   {
@@ -115,6 +118,7 @@ export const TOCAF_MISSIONS = [
         'El ejercicio financiero va del 1 de enero al 31 de diciembre (art. 13).',
       ],
     },
+    articles: [13, 21, 26],
     reward: { xp: 80, badge: '🧾' },
   },
   {
@@ -183,6 +187,7 @@ export const TOCAF_MISSIONS = [
         'La convocatoria y los pliegos se publican en el sitio web de compras estatales (art. 50).',
       ],
     },
+    articles: [33, 34, 35, 36, 37, 50, 53, 54, 55],
     reward: { xp: 90, badge: '🛒' },
   },
   {
@@ -236,6 +241,7 @@ export const TOCAF_MISSIONS = [
         'Las intervenciones preventivas se entienden tácitas tras ciertos plazos (art. 124).',
       ],
     },
+    articles: [93, 94, 95, 100, 101, 104, 111, 112, 124],
     reward: { xp: 90, badge: '🛡️' },
   },
   {
@@ -308,6 +314,7 @@ export const TOCAF_MISSIONS = [
         'La responsabilidad es mancomunada y solidaria; se exime quien dejó constancia escrita de su oposición (art. 139).',
       ],
     },
+    articles: [128, 130, 132, 133, 137, 138, 139, 144],
     reward: { xp: 100, badge: '📊' },
   },
   {
@@ -356,16 +363,24 @@ export const TOCAF_MISSIONS = [
         'El control interno lo encabeza la Auditoría Interna y el externo el Tribunal de Cuentas (arts. 104 y 111).',
       ],
     },
+    articles: [3, 13, 21, 93, 104, 128],
     reward: { xp: 120, badge: '🏁' },
   },
 ];
 
 // Artículos de consulta que muestra el comodín en cada misión.
-export const TOCAF_RESOURCES = {
+const SIGNATURE_RESOURCES = {
   t1: [1, 2, 3, 4, 8, 13],
   t2: [13, 21, 26],
   t3: [33, 34, 35, 36, 37, 50, 53, 54, 55],
   t4: [93, 94, 95, 100, 101, 104, 111, 112, 124],
   t5: [128, 130, 132, 133, 137, 138, 139, 144],
   t6: [3, 13, 21, 93, 104, 128],
+};
+
+export const TOCAF_MISSIONS = [...SIGNATURE_MISSIONS, ...STORY_MISSIONS];
+
+export const TOCAF_RESOURCES = {
+  ...SIGNATURE_RESOURCES,
+  ...Object.fromEntries(STORY_MISSIONS.map((m) => [m.id, m.articles])),
 };
