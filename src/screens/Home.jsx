@@ -1,29 +1,20 @@
 import { motion } from 'framer-motion';
-import Avatar from '../components/Avatar.jsx';
-import { ARTICLES } from '../articles.js';
-
-const CAST = [
-  { variant: 'elena', name: 'Elena' },
-  { variant: 'mateo', name: 'Mateo' },
-  { variant: 'archivo', name: 'Don Archivo' },
-  { variant: 'sofia', name: 'Sofía' },
-];
 
 export default function Home({
-  state,
-  total,
-  completedCount,
-  readCount,
-  comodines,
-  onEnter,
-  onArchive,
+  chapters,
+  progress,
+  soundOn,
+  onOpenChapter,
   onToggleSound,
   onReset,
 }) {
-  const hasProgress = state.xp > 0 || completedCount > 0;
+  const totalXp = chapters.reduce(
+    (sum, chapter) => sum + ((progress[chapter.id] || {}).xp || 0),
+    0,
+  );
 
   function handleReset() {
-    if (window.confirm('¿Borrar todo el progreso guardado?')) {
+    if (window.confirm('¿Borrar todo el progreso de todos los capítulos?')) {
       onReset();
     }
   }
@@ -33,7 +24,7 @@ export default function Home({
       <div className="home-deco" aria-hidden="true">
         <span className="deco-blob deco-1" />
         <span className="deco-blob deco-2" />
-        <span className="deco-badge">D500</span>
+        <span className="deco-badge">500</span>
       </div>
 
       <motion.div
@@ -44,77 +35,66 @@ export default function Home({
       >
         <div className="home-logo">500</div>
         <h1 className="home-title">Oficina 500</h1>
-        <p className="home-sub">
-          Un juego de misiones para memorizar el Decreto 500/991.
-        </p>
+        <p className="home-sub">Elegí un capítulo y estudiá jugando.</p>
 
-        <div className="cast-row">
-          {CAST.map((person, index) => (
-            <motion.div
-              className="cast-member"
-              key={person.variant}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 + index * 0.08 }}
-            >
-              <span className={`cast-frame accent-${['teal', 'blue', 'violet', 'rose'][index]}`}>
-                <Avatar variant={person.variant} size={54} />
-              </span>
-              <span className="cast-name">{person.name}</span>
-            </motion.div>
-          ))}
+        <div className="home-total">
+          <span className="pill">⚡ {totalXp} XP total</span>
         </div>
 
-        <div className="home-stats">
-          <div className="stat">
-            <span className="stat-value">⚡ {state.xp}</span>
-            <span className="stat-label">XP</span>
-          </div>
-          <div className="stat">
-            <span className="stat-value">
-              🏅 {completedCount}/{total}
-            </span>
-            <span className="stat-label">Misiones</span>
-          </div>
-          <div className="stat">
-            <span className="stat-value">
-              📚 {readCount}/{ARTICLES.length}
-            </span>
-            <span className="stat-label">Archivo</span>
-          </div>
-          <div className="stat">
-            <span className="stat-value">🃏 {comodines}</span>
-            <span className="stat-label">Comodines</span>
-          </div>
-        </div>
+        <div className="chapter-list">
+          {chapters.map((chapter) => {
+            const p = progress[chapter.id] || {};
+            const done = Object.keys(p.completed || {}).length;
+            const read = Object.keys(p.readArticles || {}).length;
+            const pct = Math.round((done / chapter.missions.length) * 100);
 
-        <div className="home-actions">
-          <motion.button
-            type="button"
-            className="btn btn-primary btn-xl btn-wide"
-            onClick={onEnter}
-            whileTap={{ scale: 0.96 }}
-            whileHover={{ scale: 1.02 }}
-          >
-            {hasProgress ? 'Continuar la historia' : 'Entrar a la oficina'}
-          </motion.button>
-          <button type="button" className="btn btn-ghost btn-wide" onClick={onArchive}>
-            📚 Archivo del decreto ({readCount}/{ARTICLES.length})
-          </button>
-        </div>
+            return (
+              <motion.button
+                type="button"
+                key={chapter.id}
+                className={`chapter-card accent-${chapter.accent}`}
+                onClick={() => onOpenChapter(chapter.id)}
+                whileTap={{ scale: 0.98 }}
+                whileHover={{ scale: 1.01 }}
+              >
+                <span className="chapter-icon">{chapter.icon}</span>
 
-        <p className="home-hint">
-          Hablá con los NPCs, resolvé desafíos y usá comodines para consultar los artículos.
-        </p>
+                <span className="chapter-body">
+                  <span className="chapter-title">{chapter.title}</span>
+                  <span className="chapter-sub">{chapter.subtitle}</span>
+
+                  <span className="chapter-bar" aria-hidden="true">
+                    <span
+                      className="chapter-bar-fill"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </span>
+
+                  <span className="chapter-meta">
+                    🏅 {done}/{chapter.missions.length} misiones · 📚 {read}/
+                    {chapter.articles.length} · ⚡ {p.xp || 0}
+                  </span>
+                  <span className="chapter-meta">
+                    🃏 {p.comodines == null ? 3 : p.comodines} comodines
+                  </span>
+                </span>
+
+                <span className="chapter-chevron" aria-hidden="true">
+                  ›
+                </span>
+              </motion.button>
+            );
+          })}
+        </div>
 
         <div className="home-footer">
           <button
             type="button"
             className="icon-btn"
             onClick={onToggleSound}
-            aria-pressed={state.soundOn}
+            aria-pressed={soundOn}
           >
-            {state.soundOn ? '🔊 Sonido' : '🔇 Silencio'}
+            {soundOn ? '🔊 Sonido' : '🔇 Silencio'}
           </button>
           <button type="button" className="icon-btn danger" onClick={handleReset}>
             Reiniciar progreso

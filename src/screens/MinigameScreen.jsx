@@ -5,8 +5,6 @@ import OrderGame from '../components/OrderGame.jsx';
 import ExploreGame from '../components/ExploreGame.jsx';
 import FillGame from '../components/FillGame.jsx';
 import MatchGame from '../components/MatchGame.jsx';
-import { ARTICLES } from '../articles.js';
-import { getMissionResources } from '../content.js';
 
 const GAMES = {
   classify: ClassifyGame,
@@ -20,6 +18,7 @@ export default function MinigameScreen({
   mission,
   soundOn,
   comodines,
+  resources = [],
   onUseComodin,
   onComplete,
   onExit,
@@ -27,10 +26,6 @@ export default function MinigameScreen({
   const Game = GAMES[mission.minigame.type] || ClassifyGame;
   const accent = mission.accent;
   const [showResources, setShowResources] = useState(false);
-
-  const resources = getMissionResources(mission.id)
-    .map((n) => ARTICLES.find((article) => article.n === n))
-    .filter(Boolean);
 
   function openResources() {
     if (comodines <= 0) return;

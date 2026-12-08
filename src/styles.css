@@ -1583,6 +1583,103 @@ svg {
   padding: 20px 0;
 }
 
+/* ---------------- Selector de capítulos ---------------- */
+.home-total {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.chapter-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 14px;
+  color: var(--ink);
+}
+
+.chapter-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.chapter-icon {
+  flex: 0 0 auto;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: var(--accent-soft, #e2e8f0);
+  border: 3px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+}
+
+.chapter-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.chapter-title {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.chapter-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.chapter-bar {
+  height: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--paper);
+  overflow: hidden;
+  margin: 4px 0 2px;
+}
+
+.chapter-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent, var(--blue));
+  transition: width 0.2s ease;
+}
+
+.chapter-meta {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.chapter-chevron {
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent, var(--blue));
+}
+
 /* ---------------- Comodines ---------------- */
 .comodin-btn {
   flex: 0 0 auto;

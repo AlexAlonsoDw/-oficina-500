@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { ARTICLES, SECTIONS } from '../articles.js';
 
 function ArticleCard({ article, read, onToggle }) {
   return (
@@ -20,24 +19,29 @@ function ArticleCard({ article, read, onToggle }) {
   );
 }
 
-export default function ArchiveScreen({ state, onBack, onToggleRead }) {
-  const read = state.readArticles || {};
+export default function ArchiveScreen({ chapter, progress, onBack, onToggleRead }) {
+  const articles = chapter.articles;
+  const sections = chapter.sections;
+  const read = progress.readArticles || {};
   const readCount = Object.keys(read).length;
-  const total = ARTICLES.length;
+  const total = articles.length;
+
   const [query, setQuery] = useState('');
-  const [openIds, setOpenIds] = useState(() => new Set([SECTIONS[0].id]));
+  const [openIds, setOpenIds] = useState(
+    () => new Set(sections.length ? [sections[0].id] : []),
+  );
 
   const cleanQuery = query.trim().toLowerCase();
 
   const matches = useMemo(() => {
     if (!cleanQuery) return null;
-    return ARTICLES.filter(
+    return articles.filter(
       (article) =>
         String(article.n).includes(cleanQuery) ||
         article.title.toLowerCase().includes(cleanQuery) ||
         article.summary.toLowerCase().includes(cleanQuery),
     );
-  }, [cleanQuery]);
+  }, [cleanQuery, articles]);
 
   function toggleSection(id) {
     setOpenIds((prev) => {
@@ -48,7 +52,7 @@ export default function ArchiveScreen({ state, onBack, onToggleRead }) {
     });
   }
 
-  const pct = Math.round((readCount / total) * 100);
+  const pct = total ? Math.round((readCount / total) * 100) : 0;
 
   return (
     <section className="screen archive-screen">
@@ -56,22 +60,22 @@ export default function ArchiveScreen({ state, onBack, onToggleRead }) {
         <button type="button" className="round-btn" onClick={onBack} aria-label="Volver">
           ‹
         </button>
-        <h1 className="archive-title">Archivo del decreto</h1>
+        <h1 className="archive-title">Archivo · {chapter.short}</h1>
         <span className="pill">📖 {readCount}/{total}</span>
       </header>
 
       <p className="archive-sub">
-        Artículos 1 a 135 del Decreto 500/991. Tocá un artículo para marcarlo como
-        leído.
+        {chapter.title} · {chapter.archiveLabel}. Tocá un artículo para marcarlo
+        como leído.
       </p>
 
       <div className="archive-progress">
         <div className="archive-progress-fill" style={{ width: `${pct}%` }} />
       </div>
 
-      {readCount === total && (
+      {readCount === total && total > 0 && (
         <p className="archive-complete">
-          🏆 ¡Archivo completo! Leíste los 135 artículos.
+          🏆 ¡Archivo completo! Leíste los {total} artículos de este capítulo.
         </p>
       )}
 
@@ -100,8 +104,8 @@ export default function ArchiveScreen({ state, onBack, onToggleRead }) {
         </div>
       ) : (
         <div className="archive-sections">
-          {SECTIONS.map((section) => {
-            const items = ARTICLES.filter(
+          {sections.map((section) => {
+            const items = articles.filter(
               (article) => article.n >= section.from && article.n <= section.to,
             );
             const done = items.filter((article) => read[article.n]).length;

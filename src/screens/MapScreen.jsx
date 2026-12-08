@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { playTap } from '../audio.js';
-import { ARTICLES } from '../articles.js';
 
 function statusOf(index, missions, completed) {
   if (completed[missions[index].id]) return 'done';
@@ -15,50 +14,57 @@ const STATUS_LABEL = {
 };
 
 export default function MapScreen({
-  state,
-  missions,
-  readCount,
-  comodines,
+  chapter,
+  progress,
+  soundOn,
   onStartMission,
   onArchive,
   onHome,
   onToggleSound,
 }) {
+  const missions = chapter.missions;
+  const readCount = Object.keys(progress.readArticles || {}).length;
+
   return (
     <section className="screen map-screen">
       <header className="map-header">
-        <button type="button" className="round-btn" onClick={onHome} aria-label="Inicio">
+        <button type="button" className="round-btn" onClick={onHome} aria-label="Capítulos">
           ‹
         </button>
-        <h1 className="map-title">Mapa de misiones</h1>
+        <h1 className="map-title">{chapter.short}</h1>
         <div className="map-pills">
-          <span className="pill">⚡ {state.xp}</span>
+          <span className="pill">⚡ {progress.xp}</span>
           <button
             type="button"
             className="round-btn sound"
             onClick={onToggleSound}
-            aria-label={state.soundOn ? 'Apagar sonido' : 'Activar sonido'}
+            aria-label={soundOn ? 'Apagar sonido' : 'Activar sonido'}
           >
-            {state.soundOn ? '🔊' : '🔇'}
+            {soundOn ? '🔊' : '🔇'}
           </button>
         </div>
       </header>
 
       <p className="map-sub">
-        Elegí una misión. Completalas en orden para desbloquear la siguiente. · 🃏{' '}
-        {comodines} comodines
+        {chapter.title}. Completá las misiones en orden. · 🃏 {progress.comodines}{' '}
+        comodines
       </p>
 
       <div className="mission-path">
         {missions.map((mission, index) => {
-          const status = statusOf(index, missions, state.completed);
+          const status = statusOf(index, missions, progress.completed);
           return (
             <motion.div
               key={mission.id}
               className={`mission-stop ${status} accent-${mission.accent}`}
               initial={{ opacity: 0, x: -18 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.06, type: 'spring', stiffness: 260, damping: 24 }}
+              transition={{
+                delay: index * 0.05,
+                type: 'spring',
+                stiffness: 260,
+                damping: 24,
+              }}
             >
               <div className="mission-node">
                 {status === 'done' ? '✓' : mission.icon}
@@ -67,7 +73,9 @@ export default function MapScreen({
               <div className="mission-card">
                 <div className="mission-top">
                   <span className="mission-order">Misión {mission.order}</span>
-                  <span className={`status-badge ${status}`}>{STATUS_LABEL[status]}</span>
+                  <span className={`status-badge ${status}`}>
+                    {STATUS_LABEL[status]}
+                  </span>
                 </div>
                 <h2 className="mission-title">{mission.title}</h2>
                 <p className="mission-subtitle">{mission.subtitle}</p>
@@ -78,12 +86,16 @@ export default function MapScreen({
                   disabled={status === 'locked'}
                   onClick={() => {
                     if (status !== 'locked') {
-                      playTap(state.soundOn);
+                      playTap(soundOn);
                       onStartMission(mission.id);
                     }
                   }}
                 >
-                  {status === 'done' ? 'Repetir' : status === 'open' ? 'Jugar' : 'Bloqueada'}
+                  {status === 'done'
+                    ? 'Repetir'
+                    : status === 'open'
+                      ? 'Jugar'
+                      : 'Bloqueada'}
                 </button>
               </div>
             </motion.div>
@@ -94,9 +106,9 @@ export default function MapScreen({
       <button type="button" className="archive-card" onClick={onArchive}>
         <span className="archive-icon">📚</span>
         <span className="archive-text">
-          <strong>Archivo del decreto</strong>
+          <strong>Archivo · {chapter.short}</strong>
           <small>
-            Arts. 1 a 135 · {readCount}/{ARTICLES.length} leídos
+            {chapter.archiveLabel} · {readCount}/{chapter.articles.length} leídos
           </small>
         </span>
         <span className="archive-chevron" aria-hidden="true">

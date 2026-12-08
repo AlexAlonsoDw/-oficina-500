@@ -1,7 +1,7 @@
 import { useEffect, useReducer } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { MISSIONS, getMission } from './content.js';
+import { CHAPTERS, getChapter, chapterProgress } from './chapters.js';
 import { reducer, loadState, saveState, clearState } from './game.js';
 import { playTap, playWin } from './audio.js';
 import Home from './screens/Home.jsx';
@@ -19,13 +19,33 @@ export default function App() {
     saveState(state);
   }, [state]);
 
-  const currentMission = getMission(state.currentMissionId);
-  const completedCount = Object.keys(state.completed).length;
-  const readCount = Object.keys(state.readArticles || {}).length;
+  const chapter = getChapter(state.chapterId);
+  const progress = chapter ? chapterProgress(state.progress, chapter.id) : null;
+  const currentMission =
+    chapter && state.currentMissionId
+      ? chapter.missions.find((mission) => mission.id === state.currentMissionId) ||
+        null
+      : null;
 
-  function enterOffice() {
+  const completedCount = progress
+    ? Object.keys(progress.completed).length
+    : 0;
+  const readCount = progress
+    ? Object.keys(progress.readArticles).length
+    : 0;
+  const comodines = progress ? progress.comodines : 0;
+
+  const resourceIds =
+    chapter && currentMission ? chapter.resources[currentMission.id] || [] : [];
+  const resources = chapter
+    ? resourceIds
+        .map((n) => chapter.articles.find((article) => article.n === n))
+        .filter(Boolean)
+    : [];
+
+  function openChapter(chapterId) {
     playTap(state.soundOn);
-    dispatch({ type: 'GO_MAP' });
+    dispatch({ type: 'OPEN_CHAPTER', chapterId });
   }
 
   function startMission(id) {
@@ -89,13 +109,13 @@ export default function App() {
     dispatch({ type: 'TOGGLE_READ', n });
   }
 
-  function replay() {
-    dispatch({ type: 'REPLAY_MISSION' });
-  }
-
   function useComodin() {
     playTap(state.soundOn);
     dispatch({ type: 'USE_COMODIN' });
+  }
+
+  function replay() {
+    dispatch({ type: 'REPLAY_MISSION' });
   }
 
   function toggleSound() {
@@ -110,40 +130,46 @@ export default function App() {
   let screenKey = state.screen;
   let content = null;
 
-  if (state.screen === 'home') {
+  if (state.screen === 'home' || !chapter) {
+    screenKey = 'home';
     content = (
       <Home
-        state={state}
-        total={MISSIONS.length}
-        completedCount={completedCount}
-        readCount={readCount}
-        comodines={state.comodines}
-        onEnter={enterOffice}
-        onArchive={() => goArchive('home')}
+        chapters={CHAPTERS}
+        progress={state.progress}
+        soundOn={state.soundOn}
+        onOpenChapter={openChapter}
         onToggleSound={toggleSound}
         onReset={resetAll}
+      />
+    );
+  } else if (state.screen === 'map') {
+    content = (
+      <MapScreen
+        chapter={chapter}
+        progress={progress}
+        soundOn={state.soundOn}
+        onStartMission={startMission}
+        onArchive={() => goArchive('map')}
+        onHome={goHome}
+        onToggleSound={toggleSound}
       />
     );
   } else if (state.screen === 'archive') {
     content = (
       <ArchiveScreen
-        state={state}
+        chapter={chapter}
+        progress={progress}
         onBack={closeArchive}
         onToggleRead={toggleRead}
       />
     );
-  } else if (
-    state.screen === 'map' ||
-    !currentMission ||
-    (state.screen === 'reward' && !state.lastReward)
-  ) {
+  } else if (!currentMission || (state.screen === 'reward' && !state.lastReward)) {
     screenKey = 'map';
     content = (
       <MapScreen
-        state={state}
-        missions={MISSIONS}
-        readCount={readCount}
-        comodines={state.comodines}
+        chapter={chapter}
+        progress={progress}
+        soundOn={state.soundOn}
         onStartMission={startMission}
         onArchive={() => goArchive('map')}
         onHome={goHome}
@@ -166,7 +192,8 @@ export default function App() {
       <MinigameScreen
         mission={currentMission}
         soundOn={state.soundOn}
-        comodines={state.comodines}
+        comodines={comodines}
+        resources={resources}
         onUseComodin={useComodin}
         onComplete={completeMinigame}
         onExit={goMap}
@@ -185,10 +212,9 @@ export default function App() {
     screenKey = 'map';
     content = (
       <MapScreen
-        state={state}
-        missions={MISSIONS}
-        readCount={readCount}
-        comodines={state.comodines}
+        chapter={chapter}
+        progress={progress}
+        soundOn={state.soundOn}
         onStartMission={startMission}
         onArchive={() => goArchive('map')}
         onHome={goHome}
@@ -201,7 +227,7 @@ export default function App() {
     <div className="app">
       <AnimatePresence mode="wait">
         <motion.div
-          key={`${screenKey}-${state.currentMissionId || 'none'}`}
+          key={`${screenKey}-${state.chapterId || 'none'}-${state.currentMissionId || 'none'}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

@@ -1,60 +1,124 @@
-// Estado y persistencia de "Oficina 500".
-// Guardamos toda la sesión en localStorage: pantalla, misión actual, diálogo,
-// XP, misiones completadas, insignias y sonido. Si cierran, se retoma.
+// Estado y persistencia multi-capítulo de "Oficina 500".
+// Cada capítulo guarda su propio XP, misiones completadas, artículos leídos y comodines.
 
-export const STORAGE_KEY = 'oficina500.game.v1';
+export const STORAGE_KEY = 'oficina500.game.v2';
+const OLD_KEY = 'oficina500.game.v1';
+const CHAPTER_IDS = ['decreto500', 'tocaf'];
+const SCREENS = new Set(['home', 'map', 'dialogue', 'minigame', 'reward', 'archive']);
+
+export function makeChapterProgress() {
+  return {
+    xp: 0,
+    completed: {},
+    readArticles: {},
+    comodines: 3,
+  };
+}
 
 export function makeInitialState() {
   return {
-    screen: 'home', // home | map | dialogue | minigame | reward
-    xp: 0,
-    completed: {}, // { [missionId]: true }
+    screen: 'home', // home = menú de capítulos
+    chapterId: null,
+    progress: {
+      decreto500: makeChapterProgress(),
+      tocaf: makeChapterProgress(),
+    },
     currentMissionId: null,
     dialogueIndex: 0,
-    badges: [],
-    lastReward: null, // { id, xp, badge, firstTime }
-    readArticles: {}, // { [numeroArticulo]: true }
-    archiveReturn: 'map', // 'home' | 'map'
-    comodines: 3, // consultas limitadas dentro de los desafíos
+    lastReward: null,
+    archiveReturn: 'map',
     soundOn: true,
   };
 }
 
-const SCREENS = new Set(['home', 'map', 'dialogue', 'minigame', 'reward', 'archive']);
+function sanitizeProgress(raw) {
+  const base = makeChapterProgress();
+  if (!raw || typeof raw !== 'object') return base;
+  return {
+    xp: typeof raw.xp === 'number' && raw.xp >= 0 ? raw.xp : 0,
+    completed:
+      raw.completed && typeof raw.completed === 'object' ? raw.completed : {},
+    readArticles:
+      raw.readArticles && typeof raw.readArticles === 'object'
+        ? raw.readArticles
+        : {},
+    comodines:
+      typeof raw.comodines === 'number' && raw.comodines >= 0
+        ? raw.comodines
+        : 3,
+  };
+}
+
+function migrateV1(old) {
+  const base = makeInitialState();
+  if (!old || typeof old !== 'object') return base;
+  const decreto500 = sanitizeProgress({
+    xp: old.xp,
+    completed: old.completed,
+    readArticles: old.readArticles,
+    comodines: old.comodines,
+  });
+  const screen = old.screen === 'home' ? 'home' : 'map';
+  return {
+    ...base,
+    screen,
+    chapterId: screen === 'home' ? null : 'decreto500',
+    progress: { ...base.progress, decreto500 },
+    soundOn: old.soundOn !== false,
+  };
+}
 
 export function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return makeInitialState();
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return makeInitialState();
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        const state = { ...makeInitialState(), ...parsed };
 
-    const state = { ...makeInitialState(), ...parsed };
+        if (!SCREENS.has(state.screen)) state.screen = 'home';
+        if (!state.progress || typeof state.progress !== 'object') {
+          state.progress = {};
+        }
+        for (const id of CHAPTER_IDS) {
+          state.progress[id] = sanitizeProgress(state.progress[id]);
+        }
+        if (state.chapterId && !CHAPTER_IDS.includes(state.chapterId)) {
+          state.chapterId = null;
+        }
+        if (state.screen === 'home') {
+          state.chapterId = null;
+          state.currentMissionId = null;
+        } else if (!state.chapterId) {
+          state.screen = 'home';
+        }
+        if (state.screen === 'map' || state.screen === 'home') {
+          state.currentMissionId = null;
+        }
+        if (state.archiveReturn !== 'home' && state.archiveReturn !== 'map') {
+          state.archiveReturn = 'map';
+        }
+        if (typeof state.dialogueIndex !== 'number' || state.dialogueIndex < 0) {
+          state.dialogueIndex = 0;
+        }
+        if (!state.lastReward || typeof state.lastReward !== 'object') {
+          state.lastReward = null;
+        }
+        state.soundOn = state.soundOn !== false;
+        return state;
+      }
+    }
 
-    if (!SCREENS.has(state.screen)) state.screen = 'home';
-    if (!state.completed || typeof state.completed !== 'object') state.completed = {};
-    if (!state.readArticles || typeof state.readArticles !== 'object') {
-      state.readArticles = {};
+    const oldRaw = localStorage.getItem(OLD_KEY);
+    if (oldRaw) {
+      const migrated = migrateV1(JSON.parse(oldRaw));
+      saveState(migrated);
+      return migrated;
     }
-    if (state.archiveReturn !== 'home' && state.archiveReturn !== 'map') {
-      state.archiveReturn = 'map';
-    }
-    if (!Array.isArray(state.badges)) state.badges = [];
-    if (typeof state.xp !== 'number' || state.xp < 0) state.xp = 0;
-    if (typeof state.comodines !== 'number' || state.comodines < 0) {
-      state.comodines = 3;
-    }
-    if (typeof state.dialogueIndex !== 'number' || state.dialogueIndex < 0) {
-      state.dialogueIndex = 0;
-    }
-    if (state.screen !== 'home' && state.screen !== 'map' && !state.currentMissionId) {
-      state.screen = 'map';
-    }
-
-    return state;
   } catch {
-    return makeInitialState();
+    // Estado ilegible: arrancamos limpio.
   }
+  return makeInitialState();
 }
 
 export function saveState(state) {
@@ -68,18 +132,48 @@ export function saveState(state) {
 export function clearState() {
   try {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(OLD_KEY);
   } catch {
     // nada
   }
 }
 
+function updateChapter(state, updater) {
+  if (!state.chapterId) return state;
+  const current = state.progress[state.chapterId] || makeChapterProgress();
+  return {
+    ...state,
+    progress: {
+      ...state.progress,
+      [state.chapterId]: updater(current),
+    },
+  };
+}
+
 export function reducer(state, action) {
   switch (action.type) {
     case 'GO_HOME':
-      return { ...state, screen: 'home' };
+      return {
+        ...state,
+        screen: 'home',
+        chapterId: null,
+        currentMissionId: null,
+        dialogueIndex: 0,
+        lastReward: null,
+      };
+
+    case 'OPEN_CHAPTER':
+      return {
+        ...state,
+        screen: 'map',
+        chapterId: action.chapterId,
+        currentMissionId: null,
+        dialogueIndex: 0,
+        lastReward: null,
+      };
 
     case 'GO_MAP':
-      return { ...state, screen: 'map' };
+      return { ...state, screen: 'map', currentMissionId: null };
 
     case 'START_MISSION':
       return {
@@ -87,14 +181,11 @@ export function reducer(state, action) {
         screen: 'dialogue',
         currentMissionId: action.id,
         dialogueIndex: 0,
+        lastReward: null,
       };
 
     case 'REPLAY_MISSION':
-      return {
-        ...state,
-        screen: 'dialogue',
-        dialogueIndex: 0,
-      };
+      return { ...state, screen: 'dialogue', dialogueIndex: 0, lastReward: null };
 
     case 'ADVANCE_DIALOGUE':
       return { ...state, dialogueIndex: state.dialogueIndex + 1 };
@@ -103,24 +194,26 @@ export function reducer(state, action) {
       return { ...state, screen: 'minigame' };
 
     case 'COMPLETE_MISSION': {
-      const { id, xp, badge } = action;
-      const firstTime = !state.completed[id];
-      return {
-        ...state,
-        screen: 'reward',
-        xp: state.xp + (firstTime ? xp : 0),
-        comodines: firstTime ? state.comodines + 1 : state.comodines,
+      if (!state.chapterId) return state;
+      const current = state.progress[state.chapterId] || makeChapterProgress();
+      const firstTime = !current.completed[action.id];
+
+      const next = updateChapter(state, (progress) => ({
+        ...progress,
+        xp: progress.xp + (firstTime ? action.xp : 0),
+        comodines: firstTime ? progress.comodines + 1 : progress.comodines,
         completed: firstTime
-          ? { ...state.completed, [id]: true }
-          : state.completed,
-        badges:
-          firstTime && badge && !state.badges.includes(badge)
-            ? [...state.badges, badge]
-            : state.badges,
+          ? { ...progress.completed, [action.id]: true }
+          : progress.completed,
+      }));
+
+      return {
+        ...next,
+        screen: 'reward',
         lastReward: {
-          id,
-          xp: firstTime ? xp : 0,
-          badge,
+          id: action.id,
+          xp: firstTime ? action.xp : 0,
+          badge: action.badge,
           firstTime,
         },
       };
@@ -136,20 +229,23 @@ export function reducer(state, action) {
     case 'CLOSE_ARCHIVE':
       return { ...state, screen: state.archiveReturn || 'map' };
 
-    case 'TOGGLE_READ': {
-      const key = String(action.n);
-      const readArticles = { ...state.readArticles };
-      if (readArticles[key]) {
-        delete readArticles[key];
-      } else {
-        readArticles[key] = true;
-      }
-      return { ...state, readArticles };
-    }
+    case 'TOGGLE_READ':
+      return updateChapter(state, (progress) => {
+        const key = String(action.n);
+        const readArticles = { ...progress.readArticles };
+        if (readArticles[key]) {
+          delete readArticles[key];
+        } else {
+          readArticles[key] = true;
+        }
+        return { ...progress, readArticles };
+      });
 
     case 'USE_COMODIN':
-      if (state.comodines <= 0) return state;
-      return { ...state, comodines: state.comodines - 1 };
+      return updateChapter(state, (progress) => {
+        if (progress.comodines <= 0) return progress;
+        return { ...progress, comodines: progress.comodines - 1 };
+      });
 
     case 'TOGGLE_SOUND':
       return { ...state, soundOn: !state.soundOn };
